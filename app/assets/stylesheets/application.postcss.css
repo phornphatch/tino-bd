@@ -303,14 +303,14 @@ body::after {
 }
 
 .notice {
-  color: #8a2be2;
-  background: rgba(138, 43, 226, 0.1);
+  color: #2be259;
+  background: rgba(6, 205, 69, 0.1);
   padding: 15px;
   border-radius: 8px;
-  border: 1px solid #8a2be2;
+  border: 1px solid #2be259;
   margin-bottom: 20px;
   animation: fadeIn 0.5s ease;
-  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+  box-shadow: 0 0 15px rgba(36, 118, 62, 0.3);
   text-align: center;
 }
 
