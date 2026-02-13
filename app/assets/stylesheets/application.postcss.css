@@ -17,7 +17,7 @@ body {
   position: relative;
 }
 
-/* Animated particle stars for interactive future feel */
+/* Placeholder for potential future effects */
 body::before {
   content: "";
   position: fixed;
@@ -25,34 +25,8 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
-    radial-gradient(
-      2px 2px at 40px 70px,
-      rgba(255, 255, 255, 0.8),
-      transparent
-    ),
-    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
-    radial-gradient(
-      1px 1px at 130px 80px,
-      rgba(255, 255, 255, 0.6),
-      transparent
-    ),
-    radial-gradient(2px 2px at 160px 30px, #fff, transparent);
-  background-repeat: repeat;
-  background-size: 200px 100px;
-  animation: stars 50s linear infinite;
   pointer-events: none;
   z-index: -1;
-}
-
-@keyframes stars {
-  from {
-    transform: translateY(0px);
-  }
-  to {
-    transform: translateY(-100px);
-  }
 }
 
 /* Subtle horizon glow */
@@ -75,6 +49,36 @@ body::after {
   }
   to {
     opacity: 1;
+  }
+}
+
+/* Individual moving stars like in space */
+.star {
+  position: fixed;
+  bottom: -10px;
+  width: var(--size, 5px);
+  height: var(--size, 5px);
+  background: radial-gradient(circle, #fff 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--base-opacity, 1);
+  }
+  80% {
+    opacity: var(--base-opacity, 1);
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift-x, 0px)) scale(0.5);
+    opacity: 0;
   }
 }
 
