@@ -235,6 +235,25 @@ body::after {
   left: 100%;
 }
 
+.give-up-btn {
+  background: gray !important;
+  margin-top: 40px;
+  padding: 12px 20px !important;
+  font-size: 0.8rem !important;
+  opacity: 0.2;
+  transition: all ease-in-out 0.5s;
+}
+
+.give-up-btn:hover {
+  opacity: 1;
+  background: linear-gradient(45deg, #ff6b6b, #ff8e8e) !important;
+  box-shadow:
+    0 10px 25px rgba(255, 107, 107, 0.4),
+    0 0 30px rgba(255, 142, 142, 0.3);
+  transform: translateY(-2px) scale(1.03);
+  transition: all ease-in-out 0.5s;
+}
+
 .glow {
   box-shadow:
     0 0 20px rgba(138, 43, 226, 0.6),
