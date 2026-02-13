@@ -12,5 +12,5 @@ Rails.application.routes.draw do
   root "secrets#index"
 
   resources :secrets, only: [ :create ]
-  get "next", to: "secrets#advance", as: :advance
+  get "next", to: "secrets#next", as: :next
 end

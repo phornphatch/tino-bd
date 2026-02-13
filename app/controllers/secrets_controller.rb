@@ -30,43 +30,30 @@ Tifa: “อย่าฝืน เดี๋ยวแย่กว่าเดิ�
   ]
 
   def index
-    session[:current_step] ||= 0
-    @step = session[:current_step]
-    if @step >= MESSAGES.size
-      @end = true
-      @end_message = "Congratulations! You've unlocked all secrets. Happy Birthday Tino! 🎉"
-      return
+    @show_success = session[:show_success] || false
+    if @show_success
+      @success_message = session[:success_message]
     end
-    @current_message = MESSAGES[@step][:message]
-    @expected_code = MESSAGES[@step][:code]
-    @show_message = session[:show_message] || false
     @error = flash[:error]
   end
 
   def create
-    session[:current_step] ||= 0
-    step = session[:current_step]
-    if step >= MESSAGES.size
-      redirect_to root_path, alert: "The adventure is over!"
-      return
-    end
     entered_code = params[:code]&.strip
-    expected_code = MESSAGES[step][:code]
-    if entered_code == expected_code
-      session[:show_message] = true
+    matching_message = MESSAGES.find { |m| m[:code] == entered_code }
+    if matching_message
+      session[:show_success] = true
+      session[:success_message] = matching_message[:message]
       flash[:notice] = "Access granted!"
     else
-      session[:show_message] = false
       flash[:error] = "Invalid code. Access denied. Try again."
     end
-    Rails.logger.info "Entered: '#{entered_code}' Expected: '#{expected_code}' Match: #{entered_code == expected_code}"
+    Rails.logger.info "Entered: '#{entered_code}' Match: #{!matching_message.nil?}"
     redirect_to root_path
   end
 
-  def advance
-    session[:current_step] ||= 0
-    session[:current_step] += 1
-    session[:show_message] = false
+  def next
+    session[:show_success] = false
+    session.delete(:success_message)
     redirect_to root_path
   end
 end
