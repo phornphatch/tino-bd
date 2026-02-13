@@ -1,1 +1,143 @@
-/* Entry point for your PostCSS build */
+/* Dark futuristic theme */
+body {
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+  color: #e0e0e0;
+  font-family: "Courier New", monospace;
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.banner {
+  text-align: center;
+  font-size: 3rem;
+  color: #00ff88;
+  text-shadow: 0 0 20px #00ff88;
+  margin-bottom: 40px;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 20px #00ff88;
+  }
+  to {
+    text-shadow:
+      0 0 30px #00ff88,
+      0 0 40px #00ff88;
+  }
+}
+
+.input-screen,
+.message-screen,
+.end-screen {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 40px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+  transition: all 0.5s ease;
+}
+
+.code-form,
+.next-form {
+  margin-top: 20px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-label {
+  font-size: 1.2rem;
+  color: #00ff88;
+}
+
+.code-input {
+  padding: 15px;
+  font-size: 1.5rem;
+  border: 2px solid #00ff88;
+  border-radius: 5px;
+  background: rgba(0, 255, 136, 0.1);
+  color: #e0e0e0;
+  width: 300px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.code-input:focus {
+  outline: none;
+  box-shadow: 0 0 20px #00ff88;
+}
+
+.btn {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  background: linear-gradient(45deg, #00ff88, #00cc6a);
+  color: #0c0c0c;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+}
+
+.glow {
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+}
+
+.message {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 30px;
+  border-radius: 10px;
+  margin: 20px 0;
+  white-space: pre-wrap;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  border-left: 4px solid #00ff88;
+  animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error {
+  color: #ff4444;
+  background: rgba(255, 68, 68, 0.1);
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ff4444;
+  margin-bottom: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+@media (max-width: 768px) {
+  .banner {
+    font-size: 2rem;
+  }
+  .code-input {
+    width: 250px;
+  }
+  body {
+    padding: 10px;
+  }
+}
