@@ -1,31 +1,106 @@
-/* Dark futuristic theme */
+/* FF7 Remake inspired futuristic theme */
 body {
-  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+  background: linear-gradient(
+    135deg,
+    #0a0a0a 0%,
+    #1a0d2e 30%,
+    #2a1a4e 70%,
+    #4a2a6e 100%
+  );
+  background-attachment: fixed;
   color: #e0e0e0;
-  font-family: "Courier New", monospace;
+  font-family: "Orbitron", "Courier New", monospace;
   margin: 0;
   padding: 20px;
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
+}
+
+/* Animated particle stars for interactive future feel */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+    radial-gradient(
+      2px 2px at 40px 70px,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+    radial-gradient(
+      1px 1px at 130px 80px,
+      rgba(255, 255, 255, 0.6),
+      transparent
+    ),
+    radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: stars 50s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes stars {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-100px);
+  }
+}
+
+/* Subtle horizon glow */
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(to top, rgba(138, 43, 226, 0.3), transparent);
+  animation: horizonGlow 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes horizonGlow {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .banner {
   text-align: center;
   font-size: 3rem;
-  color: #00ff88;
-  text-shadow: 0 0 20px #00ff88;
+  color: #8a2be2;
+  text-shadow:
+    0 0 20px #8a2be2,
+    0 0 40px rgba(138, 43, 226, 0.5);
   margin-bottom: 40px;
-  animation: glow 2s ease-in-out infinite alternate;
+  animation: bannerGlow 2s ease-in-out infinite alternate;
+  font-weight: bold;
 }
 
-@keyframes glow {
+@keyframes bannerGlow {
   from {
-    text-shadow: 0 0 20px #00ff88;
+    text-shadow:
+      0 0 20px #8a2be2,
+      0 0 40px rgba(138, 43, 226, 0.5);
   }
   to {
     text-shadow:
-      0 0 30px #00ff88,
-      0 0 40px #00ff88;
+      0 0 30px #8a2be2,
+      0 0 50px #8a2be2,
+      0 0 60px rgba(138, 43, 226, 0.3);
   }
 }
 
@@ -36,10 +111,43 @@ body {
   margin: 0 auto;
   text-align: center;
   padding: 40px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.5);
-  box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+  border-radius: 15px;
+  background: rgba(10, 10, 20, 0.6);
+  border: 1px solid rgba(138, 43, 226, 0.3);
+  box-shadow:
+    0 0 30px rgba(138, 43, 226, 0.2),
+    inset 0 0 20px rgba(138, 43, 226, 0.1);
   transition: all 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.input-screen::before,
+.message-screen::before,
+.end-screen::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(138, 43, 226, 0.05),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
 }
 
 .code-form,
@@ -56,78 +164,127 @@ body {
 
 .input-label {
   font-size: 1.2rem;
-  color: #00ff88;
+  color: #8a2be2;
+  text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
 }
 
 .code-input {
   padding: 15px;
   font-size: 1.5rem;
-  border: 2px solid #00ff88;
-  border-radius: 5px;
-  background: rgba(0, 255, 136, 0.1);
+  border: 2px solid #8a2be2;
+  border-radius: 8px;
+  background: rgba(138, 43, 226, 0.1);
   color: #e0e0e0;
   width: 300px;
   text-align: center;
-  transition: box-shadow 0.3s ease;
+  transition: all 0.3s ease;
+  font-family: inherit;
 }
 
 .code-input:focus {
   outline: none;
-  box-shadow: 0 0 20px #00ff88;
+  border-color: #9932cc;
+  box-shadow:
+    0 0 20px rgba(138, 43, 226, 0.6),
+    0 0 40px rgba(153, 50, 204, 0.3);
+  transform: scale(1.02);
 }
 
 .btn {
   padding: 15px 30px;
   font-size: 1.2rem;
-  background: linear-gradient(45deg, #00ff88, #00cc6a);
-  color: #0c0c0c;
+  background: linear-gradient(45deg, #8a2be2, #9932cc);
+  color: #fff;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
   font-weight: bold;
+  text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow:
+    0 10px 25px rgba(138, 43, 226, 0.4),
+    0 0 30px rgba(153, 50, 204, 0.3);
+}
+
+.btn:hover::before {
+  left: 100%;
 }
 
 .glow {
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+  box-shadow:
+    0 0 20px rgba(138, 43, 226, 0.6),
+    0 0 40px rgba(153, 50, 204, 0.3);
 }
 
 .message {
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(10, 10, 20, 0.8);
   padding: 30px;
-  border-radius: 10px;
+  border-radius: 12px;
   margin: 20px 0;
   white-space: pre-wrap;
   font-size: 1.1rem;
   line-height: 1.6;
-  border-left: 4px solid #00ff88;
+  border-left: 4px solid #8a2be2;
   animation: fadeIn 1s ease-in;
+  box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+  border-right: 1px solid rgba(138, 43, 226, 0.3);
 }
 
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(20px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .error {
-  color: #ff4444;
-  background: rgba(255, 68, 68, 0.1);
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #ff4444;
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #ff6b6b;
   margin-bottom: 20px;
   animation: fadeIn 0.5s ease;
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.3);
+  text-align: center;
+}
+
+.notice {
+  color: #8a2be2;
+  background: rgba(138, 43, 226, 0.1);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #8a2be2;
+  margin-bottom: 20px;
+  animation: fadeIn 0.5s ease;
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+  text-align: center;
 }
 
 @media (max-width: 768px) {
@@ -135,7 +292,14 @@ body {
     font-size: 2rem;
   }
   .code-input {
-    width: 250px;
+    width: 90%;
+    max-width: 250px;
+  }
+  .input-screen,
+  .message-screen,
+  .end-screen {
+    padding: 20px;
+    margin: 10px;
   }
   body {
     padding: 10px;
